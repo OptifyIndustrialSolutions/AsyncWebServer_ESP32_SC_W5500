@@ -129,10 +129,17 @@ bool ESP32_W5500::begin(int MISO, int MOSI, int SCLK, int CS, int INT, int SPICL
   eth_handle = NULL;
   esp_eth_config_t eth_config = ETH_DEFAULT_CONFIG(eth_mac, eth_phy);
 
-  if (esp_eth_driver_install(&eth_config, &eth_handle) != ESP_OK || eth_handle == NULL)
+  esp_err_t err = esp_eth_driver_install(&eth_config, &eth_handle);
+  if (err != ESP_OK || eth_handle == NULL)
   {
-    AWS_LOG("esp_eth_driver_install failed");
-
+    AWS_LOGERROR("esp_eth_driver_install failed err=");
+    AWS_LOGERROR(err);
+    if (eth_handle)
+    {
+      esp_eth_driver_uninstall(eth_handle); // cleanup partial
+      eth_handle = NULL;
+    }
+    initialized = false;
     return false;
   }
 
