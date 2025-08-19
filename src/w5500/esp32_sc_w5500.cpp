@@ -68,6 +68,7 @@ ESP32_W5500::~ESP32_W5500()
 bool ESP32_W5500::begin(int MISO, int MOSI, int SCLK, int CS, int INT, int SPICLOCK_MHZ, int SPIHOST,
                         uint8_t *W5500_Mac)
 {
+  initialized = false;
   tcpipInit();
 
 #if USING_ESP32_S3
@@ -110,7 +111,6 @@ bool ESP32_W5500::begin(int MISO, int MOSI, int SCLK, int CS, int INT, int SPICL
   if (eth_mac == NULL)
   {
     AWS_LOGERROR("esp_eth_mac_new_esp32 failed");
-
     return false;
   }
 

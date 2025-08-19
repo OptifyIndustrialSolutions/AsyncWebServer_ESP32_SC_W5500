@@ -847,8 +847,7 @@ err:
   gpio_isr_handler_remove(emac->int_gpio_num);
   gpio_reset_pin(emac->int_gpio_num);
   eth->on_state_changed(eth, ETH_STATE_DEINIT, NULL);
-
-  return ret;
+  return NULL;
 }
 
 ////////////////////////////////////////
